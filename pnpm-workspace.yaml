@@ -3,7 +3,6 @@ packages:
   - "demos/*"
 
 allowBuilds:
-  esbuild: true
   workerd: true
 
 pmOnFail: ignore
