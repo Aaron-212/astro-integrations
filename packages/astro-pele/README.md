@@ -3,7 +3,7 @@
 Render Mermaid diagrams with [Pele](https://pele.run/), Obsidian's Mermaid renderer, in Astro and Sätteri.
 Diagrams render in the browser, with diagram types loaded on demand. Browser JavaScript is required.
 
-See the [demo site](http://demos.aaron212.com/astro-pele/).
+See the [demo site](https://demos.aaron212.com/astro-pele/).
 
 ## Astro component
 
@@ -155,14 +155,16 @@ mise exec -- pnpm build
 
 `pnpm build` emits JavaScript and type declarations into `dist/`.
 
-To run the demo:
+To run the demo from the monorepo root:
 
 ```sh
-cd demo
-pnpm install --frozen-lockfile
-pnpm dev
+mise exec -- pnpm --filter astro-pele-demo dev
 ```
 
-The demo's install hook also installs the parent package's dependencies, including its build tools, from the root
-lockfile. CI can use `demo/` as its root directory with `pnpm install --frozen-lockfile` as the install command and
-`pnpm build` as the build command. The demo builds the parent package before starting Astro.
+To build the demo:
+
+```sh
+mise exec -- pnpm --filter astro-pele-demo build
+```
+
+Both scripts compile `@aaron212/astro-pele` before starting or building Astro.

@@ -30,5 +30,5 @@ mise exec -- pnpm --filter astro-highlights-demo dev
 
 ## Releases
 
-Push a package-scoped SemVer tag (`<package>@<version>`, for example `astro-typlet@0.3.6`) to trigger the npm staging
-workflow in [`.github/workflows/publish.yml`](./.github/workflows/publish.yml).
+Push a package-scoped SemVer tag (`<package>@<major>.<minor>.<patch>[-prerelease]`, for example `astro-typlet@0.3.6`)
+to trigger the npm staging workflow in [`.github/workflows/publish.yml`](./.github/workflows/publish.yml).

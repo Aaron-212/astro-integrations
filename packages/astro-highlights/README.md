@@ -269,8 +269,9 @@ mise exec -- pnpm build
 
 ## Release
 
-The release workflow stages a public npm release when you push a `v*` tag. Configure npm trusted publishing for this
-repository and its `npm` GitHub environment before releasing.
+The release workflow stages a public npm release when you push an `astro-highlights@<version>` tag (for example
+`astro-highlights@0.1.5`). Configure npm trusted publishing for this repository and its `npm` GitHub environment before
+releasing.
 
 ## License
 

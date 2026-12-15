@@ -1,3 +1,5 @@
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { isSatteriProcessor, satteri } from "@astrojs/markdown-satteri";
 import type { AstroIntegration } from "astro";
 import { highlightsHast, type HighlightsOptions } from "./satteri.js";
@@ -6,6 +8,33 @@ export type { FenceMeta, HighlightsOptions, HighlightsTransformer, HighlightsTra
 
 const virtualConfigId = "virtual:astro-highlights/config";
 const resolvedConfigId = "\0" + virtualConfigId;
+
+function normalizePath(path: string): string {
+  return path.replaceAll("\\", "/");
+}
+
+function tryRealpath(path: string): string {
+  try {
+    return realpathSync(path);
+  } catch {
+    return path;
+  }
+}
+
+const componentPath = fileURLToPath(new URL("../src/components/Highlights.astro", import.meta.url));
+const componentRealpath = normalizePath(tryRealpath(componentPath));
+const componentNormalizedPath = normalizePath(componentPath);
+
+function isHighlightsComponent(importer?: string): boolean {
+  if (!importer) return false;
+  const importerPath = importer.split("?")[0];
+  const normalized = normalizePath(importerPath);
+  return (
+    normalized === componentNormalizedPath ||
+    normalized === componentRealpath ||
+    normalizePath(tryRealpath(importerPath)) === componentRealpath
+  );
+}
 
 function configPlugin(options: HighlightsOptions) {
   // Config and the Vite SSR module may run in different module graphs in the same process.
@@ -21,10 +50,7 @@ function configPlugin(options: HighlightsOptions) {
       return environment.config.consumer === "server";
     },
     resolveId(id: string, importer?: string) {
-      if (
-        id === virtualConfigId ||
-        (id === "./integration-config.js" && importer?.split("?")[0].endsWith("/src/components/Highlights.astro"))
-      ) {
+      if (id === virtualConfigId || (id === "./integration-config.js" && isHighlightsComponent(importer))) {
         return resolvedConfigId;
       }
     },
