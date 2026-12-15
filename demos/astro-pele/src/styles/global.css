@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+  }
+
+  a {
+    @apply underline underline-offset-4;
+  }
+}
+
+pre.astro-code {
+  @apply overflow-x-auto rounded-lg border border-zinc-200 p-4 text-sm leading-6 dark:border-zinc-800;
+}
+
+.astro-code,
+.astro-code span {
+  background-color: var(--color-zinc-100) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--color-zinc-900) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+@theme {
+  --color-red-light: oklch(0.6541 0.2323 28.84);
+  --color-red-dark: oklch(0.6633 0.2236 28.29);
+  --color-orange-light: oklch(0.7652 0.1752 62.57);
+  --color-orange-dark: oklch(0.7807 0.1712 66.67);
+  --color-green-light: oklch(0.7305 0.1941 147.37);
+  --color-green-dark: oklch(0.7557 0.208 146.92);
+  --color-teal-light: oklch(0.6998 0.1109 212.72);
+  --color-teal-dark: oklch(0.7706 0.1181 211.98);
+  --color-blue-light: oklch(0.6028 0.2177 257.42);
+  --color-blue-dark: oklch(0.6243 0.2055 255.52);
+  --color-indigo-light: oklch(0.5302 0.1923 278.27);
+  --color-indigo-dark: oklch(0.5564 0.2032 278.15);
+  --color-purple-light: oklch(0.6149 0.2129 312.41);
+  --color-purple-dark: oklch(0.656 0.2274 312.42);
+  --color-pink-light: oklch(0.6491 0.2389 17.8);
+  --color-pink-dark: oklch(0.6577 0.2317 16.02);
+  --color-brown-light: oklch(0.6322 0.0643 72.82);
+  --color-brown-dark: oklch(0.665 0.0637 72.95);
+}
+
+/* Keep diagram colors in step with the site's system light/dark theme. */
+.astro-pele {
+  --pele-bg: var(--color-zinc-100);
+  --pele-fg: var(--color-zinc-900);
+  --pele-muted: var(--color-zinc-600);
+  --pele-line: var(--color-zinc-600);
+  --pele-surface: var(--color-white);
+  --pele-surface-alt: var(--color-zinc-50);
+  --pele-border: var(--color-zinc-400);
+  --pele-accent: var(--color-blue-light);
+  --pele-critical: var(--color-red-light);
+  --pele-error: var(--color-red-light);
+  --pele-font: system-ui, -apple-system, BlinkMacSystemFont, ui-sans, "Segoe UI", sans-serif;
+  --pele-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --pele-radius: 8px;
+  --pele-series-1: var(--color-blue-light);
+  --pele-series-2: var(--color-purple-light);
+  --pele-series-3: var(--color-teal-light);
+  --pele-series-4: var(--color-orange-light);
+  --pele-series-5: var(--color-green-light);
+  --pele-series-6: var(--color-pink-light);
+  --pele-series-7: var(--color-indigo-light);
+  --pele-series-8: var(--color-brown-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .astro-pele {
+    --pele-bg: var(--color-zinc-900);
+    --pele-fg: var(--color-zinc-100);
+    --pele-muted: var(--color-zinc-400);
+    --pele-line: var(--color-zinc-400);
+    --pele-surface: var(--color-zinc-800);
+    --pele-surface-alt: var(--color-zinc-950);
+    --pele-border: var(--color-zinc-600);
+    --pele-accent: var(--color-blue-dark);
+    --pele-critical: var(--color-red-dark);
+    --pele-error: var(--color-red-dark);
+    --pele-series-1: var(--color-blue-dark);
+    --pele-series-2: var(--color-purple-dark);
+    --pele-series-3: var(--color-teal-dark);
+    --pele-series-4: var(--color-orange-dark);
+    --pele-series-5: var(--color-green-dark);
+    --pele-series-6: var(--color-pink-dark);
+    --pele-series-7: var(--color-indigo-dark);
+    --pele-series-8: var(--color-brown-dark);
+  }
+}
+
+.astro-pele svg.pele {
+  @apply mx-auto;
+}

@@ -1,0 +1,86 @@
+---
+import Mermaid from "@aaron212/astro-pele/components/Mermaid.astro";
+import CodeBlock from "@/components/CodeBlock.astro";
+import ComponentExample from "@/examples/Component.astro";
+import componentSource from "@/examples/Component.astro?raw";
+import Flow from "@/examples/flow.mmd?raw";
+import Sequence from "@/examples/sequence.mmd?raw";
+import State from "@/examples/state.mmd?raw";
+import Layout from "@/layouts/Layout.astro";
+
+const examples = [
+  { id: "flowchart", title: "Flowchart", source: Flow },
+  { id: "sequence", title: "Sequence diagram", source: Sequence },
+  { id: "state", title: "State diagram", source: State },
+];
+
+const config = `import pele from "@aaron212/astro-pele";
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  integrations: [pele()],
+});`;
+---
+
+<Layout title="Astro Pele demo">
+  <header class="max-w-3xl space-y-4">
+    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Astro Pele</h1>
+    <p class="text-lg">
+      Render Mermaid diagrams in <a href="https://astro.build">Astro</a> with <a href="https://pele.run">Pele</a>, a
+      smaller and faster alternative to the <a href="https://github.com/mermaid-js/mermaid">Mermaid.js</a> renderer.
+    </p>
+    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Project links">
+      <a href="https://www.npmjs.com/package/@aaron212/astro-pele">npm</a>
+      <a href="https://github.com/Aaron-212/astro-pele">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="mt-10 space-y-10">
+    {examples.map(({ id, title, source }) => (
+      <section class="space-y-3" aria-labelledby={id}>
+        <h2 id={id} class="text-xl font-semibold">
+          {title}
+        </h2>
+        <div class="grid gap-3 xl:grid-cols-2">
+          <CodeBlock code={source.trim()} lang="mermaid" />
+          <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900">
+            <Mermaid code={source} />
+            <noscript>
+              <p>Enable JavaScript to render this diagram.</p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="space-y-3" aria-labelledby="astro-component">
+      <h2 id="astro-component" class="text-xl font-semibold">
+        Astro component
+      </h2>
+      <p>
+        In <code>.astro</code> files, use <code>is:raw</code> on <code>Mermaid</code> to write literal diagrams.
+      </p>
+      <div class="grid gap-3 xl:grid-cols-2">
+        <CodeBlock code={componentSource} lang="astro" />
+        <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900">
+          <ComponentExample />
+          <noscript>
+            <p>Enable JavaScript to render this diagram.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3 border-t border-zinc-200 pt-8 dark:border-zinc-800" aria-labelledby="usage">
+      <h2 id="usage" class="text-xl font-semibold">
+        Use in Astro
+      </h2>
+      <p>Install the package in your Astro project.</p>
+      <CodeBlock code="pnpm add @aaron212/astro-pele" lang="sh" />
+      <p>
+        Add the integration to <code>astro.config.ts</code> to render Mermaid code blocks in Markdown.
+      </p>
+      <CodeBlock code={config} lang="ts" />
+    </section>
+  </div>
+</Layout>

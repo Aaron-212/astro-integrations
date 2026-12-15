@@ -1,0 +1,29 @@
+---
+import { decodeHTML } from "entities";
+import type { PeleOptions } from "../index.js";
+
+export interface Props extends PeleOptions {
+  /** Mermaid source. Takes precedence over the default slot, including when empty. */
+  code?: string;
+  /** Additional classes for the diagram container. */
+  class?: string;
+}
+
+const { code, class: className, ...mountOptions } = Astro.props;
+// Slots render to HTML; decode escaped diagram text before passing it to Pele.
+const source = code ?? decodeHTML((await Astro.slots.render("default")) ?? "");
+---
+
+<div
+  class:list={["astro-pele", className]}
+  data-pele
+  data-pele-source={source}
+  data-pele-options={JSON.stringify(mountOptions)}
+  aria-busy="true"
+/>
+
+<script>
+  import { initPele } from "@aaron212/astro-pele/runtime";
+
+  initPele();
+</script>
