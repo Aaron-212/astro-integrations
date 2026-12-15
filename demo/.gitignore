@@ -1,6 +1,0 @@
-node_modules/
-build/
-.astro/
-.cloudflare/
-.dev.vars*
-.env*
