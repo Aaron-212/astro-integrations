@@ -16,7 +16,8 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Aaron-212/astro-typlet.git"
+    "url": "git+https://github.com/Aaron-212/astro-integrations.git",
+    "directory": "packages/astro-typlet"
   },
   "files": [
     "dist",
@@ -46,9 +47,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "check": "tsc --noEmit && astro check --tsconfig tsconfig.astro.json",
-    "format": "oxfmt",
-    "lint": "oxlint"
+    "check": "tsc --noEmit && astro check --tsconfig tsconfig.astro.json"
   },
   "dependencies": {
     "entities": "^9.0.0",
@@ -59,8 +58,6 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-satteri": "^0.5.0",
     "astro": "^7.5.1",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {

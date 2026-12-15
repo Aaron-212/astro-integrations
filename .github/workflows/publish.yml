@@ -1,0 +1,89 @@
+name: Stage npm release
+
+on:
+  push:
+    tags:
+      - "*@*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out release
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Parse release tag
+        id: release
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_NAME" != *@* ]]; then
+            echo "::error::Release tag must match <package>@<version>, e.g. astro-typlet@0.3.6"
+            exit 1
+          fi
+          package="${GITHUB_REF_NAME%@*}"
+          version="${GITHUB_REF_NAME##*@}"
+          if [[ ! "$package" =~ ^[a-z0-9-]+$ || ! -f "packages/$package/package.json" ]]; then
+            echo "::error::Unknown package '$package' in release tag '$GITHUB_REF_NAME'"
+            exit 1
+          fi
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$version" == *-* ]]; then
+            echo "dist-tag=next" >> "$GITHUB_OUTPUT"
+          else
+            echo "dist-tag=latest" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up tools
+        uses: jdx/mise-action@v5.1.2
+        with:
+          cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm run format --check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Check types
+        run: pnpm check
+
+      - name: Set version from release tag
+        working-directory: packages/${{ steps.release.outputs.package }}
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          npm version "$RELEASE_VERSION" --no-git-tag-version --allow-same-version --ignore-scripts
+          actual_version="$(node -p 'require("./package.json").version')"
+          if [[ "$actual_version" != "$RELEASE_VERSION" ]]; then
+            echo "::error::Release tag must contain an exact SemVer version: <package>@<major>.<minor>.<patch>[-prerelease]"
+            exit 1
+          fi
+
+      - name: Build
+        working-directory: packages/${{ steps.release.outputs.package }}
+        run: pnpm build
+
+      - name: Stage release on npm
+        working-directory: packages/${{ steps.release.outputs.package }}
+        run: npm stage publish --access public --registry https://registry.npmjs.org --tag "$DIST_TAG"
+        env:
+          DIST_TAG: ${{ steps.release.outputs.dist-tag }}

@@ -1,0 +1,20 @@
+{
+  "name": "astro-integrations",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter './packages/*' build",
+    "build:demos": "pnpm --filter './demos/*' build",
+    "check": "pnpm --filter './packages/*' check && pnpm --filter './packages/*' build && pnpm --filter './demos/*' exec astro check",
+    "format": "oxfmt",
+    "lint": "oxlint"
+  },
+  "devDependencies": {
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.10.1"
+}

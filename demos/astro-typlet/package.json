@@ -3,32 +3,26 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "preinstall": "pnpm --dir .. install --frozen-lockfile --prod=false",
-    "dev": "pnpm --dir .. run build && astro dev",
-    "build": "pnpm --dir .. run build && astro build",
-    "check": "pnpm --dir .. run build && astro check",
-    "format": "oxfmt",
-    "lint": "oxlint",
+    "dev": "pnpm --filter @aaron212/astro-typlet build && astro dev",
+    "build": "pnpm --filter @aaron212/astro-typlet build && astro build",
+    "check": "pnpm --filter @aaron212/astro-typlet build && astro check",
     "build:preview": "astro preview",
     "deploy": "pnpm run build && cf deploy ./build",
     "preview": "pnpm run build && cf previews deploy ./build"
   },
   "dependencies": {
-    "@aaron212/astro-typlet": "link:..",
-    "astro": "^7.5.1"
+    "@aaron212/astro-typlet": "workspace:*",
+    "astro": "catalog:"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^24.19.5",
-    "cf": "1.1.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "cf": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
   },
   "engines": {
     "node": ">=24"
-  },
-  "packageManager": "pnpm@12.10.1"
+  }
 }
