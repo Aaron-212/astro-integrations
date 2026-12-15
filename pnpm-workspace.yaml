@@ -9,11 +9,14 @@ pmOnFail: ignore
 
 catalog:
   "@astrojs/check": "^0.9.12"
+  "@astrojs/markdown-satteri": "^0.5.0"
   "@tailwindcss/vite": "^4.3.5"
   "@types/node": "^24.19.5"
   astro: "^7.5.1"
   cf: "1.1.0"
+  entities: "^9.0.0"
   oxfmt: "^0.82.0"
   oxlint: "^1.97.0"
+  satteri: "^0.10.5 || ^0.11.6"
   tailwindcss: "^4.3.5"
   typescript: "^6.0.3"

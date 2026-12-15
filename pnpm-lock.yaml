@@ -9,6 +9,9 @@ catalogs:
     '@astrojs/check':
       specifier: ^0.9.12
       version: 0.9.12
+    '@astrojs/markdown-satteri':
+      specifier: ^0.5.0
+      version: 0.5.0
     '@tailwindcss/vite':
       specifier: ^4.3.5
       version: 4.3.5
@@ -21,12 +24,18 @@ catalogs:
     cf:
       specifier: 1.1.0
       version: 1.1.0
+    entities:
+      specifier: ^9.0.0
+      version: 9.0.0
     oxfmt:
       specifier: ^0.82.0
       version: 0.82.0
     oxlint:
       specifier: ^1.97.0
       version: 1.97.0
+    satteri:
+      specifier: ^0.10.5 || ^0.11.6
+      version: 0.11.7
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
@@ -135,76 +144,76 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0
       satteri:
-        specifier: ^0.10.5 || ^0.11.6
+        specifier: 'catalog:'
         version: 0.11.7
     devDependencies:
       '@astrojs/check':
-        specifier: ^0.9.12
+        specifier: 'catalog:'
         version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
       '@astrojs/markdown-satteri':
-        specifier: ^0.5.0
+        specifier: 'catalog:'
         version: 0.5.0
       '@types/hast':
         specifier: ^3.0.5
         version: 3.0.5
       '@types/node':
-        specifier: ^24.19.5
+        specifier: 'catalog:'
         version: 24.19.5
       astro:
-        specifier: ^7.5.1
+        specifier: 'catalog:'
         version: 7.5.1(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1)
       typescript:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
 
   packages/astro-pele:
     dependencies:
       entities:
-        specifier: ^9.0.0
+        specifier: 'catalog:'
         version: 9.0.0
       pele:
         specifier: ^1.13.0
         version: 1.13.0
       satteri:
-        specifier: ^0.10.5 || ^0.11.6
+        specifier: 'catalog:'
         version: 0.11.7
     devDependencies:
       '@astrojs/check':
-        specifier: ^0.9.12
+        specifier: 'catalog:'
         version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
       '@astrojs/markdown-satteri':
-        specifier: ^0.5.0
+        specifier: 'catalog:'
         version: 0.5.0
       astro:
-        specifier: ^7.5.1
+        specifier: 'catalog:'
         version: 7.5.1(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       typescript:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
 
   packages/astro-typlet:
     dependencies:
       entities:
-        specifier: ^9.0.0
+        specifier: 'catalog:'
         version: 9.0.0
       satteri:
-        specifier: ^0.10.5 || ^0.11.6
+        specifier: 'catalog:'
         version: 0.11.7
       typlet:
         specifier: ^0.2.0
         version: 0.2.0
     devDependencies:
       '@astrojs/check':
-        specifier: ^0.9.12
+        specifier: 'catalog:'
         version: 0.9.12(prettier@3.10.3)(typescript@6.0.3)
       '@astrojs/markdown-satteri':
-        specifier: ^0.5.0
+        specifier: 'catalog:'
         version: 0.5.0
       astro:
-        specifier: ^7.5.1
+        specifier: 'catalog:'
         version: 7.5.1(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
       typescript:
-        specifier: ^6.0.3
+        specifier: 'catalog:'
         version: 6.0.3
 
 packages:

@@ -73,25 +73,19 @@ jobs:
       - name: Build demos
         run: pnpm build:demos
 
-      - name: Set version from release tag
-        working-directory: packages/${{ steps.release.outputs.package }}
-        shell: bash
-        env:
-          RELEASE_VERSION: ${{ steps.release.outputs.version }}
-        run: |
-          npm version "$RELEASE_VERSION" --no-git-tag-version --allow-same-version --ignore-scripts
-          actual_version="$(node -p 'require("./package.json").version')"
-          if [[ "$actual_version" != "$RELEASE_VERSION" ]]; then
-            echo "::error::Release tag must contain an exact SemVer version: <package>@<major>.<minor>.<patch>[-prerelease]"
-            exit 1
-          fi
-
       - name: Build
         working-directory: packages/${{ steps.release.outputs.package }}
         run: pnpm build
 
       - name: Stage release on npm
         working-directory: packages/${{ steps.release.outputs.package }}
-        run: npm stage publish --access public --registry https://registry.npmjs.org --tag "$DIST_TAG"
+        run: >-
+          pnpm stage publish
+          --access public
+          --registry https://registry.npmjs.org
+          --tag "$DIST_TAG"
+          --new-version "$RELEASE_VERSION"
+          --no-git-checks
         env:
           DIST_TAG: ${{ steps.release.outputs.dist-tag }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}

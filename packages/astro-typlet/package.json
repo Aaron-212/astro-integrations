@@ -50,15 +50,15 @@
     "check": "tsc --noEmit && astro check --tsconfig tsconfig.astro.json"
   },
   "dependencies": {
-    "entities": "^9.0.0",
-    "satteri": "^0.10.5 || ^0.11.6",
+    "entities": "catalog:",
+    "satteri": "catalog:",
     "typlet": "^0.2.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-satteri": "^0.5.0",
-    "astro": "^7.5.1",
-    "typescript": "^6.0.3"
+    "@astrojs/check": "catalog:",
+    "@astrojs/markdown-satteri": "catalog:",
+    "astro": "catalog:",
+    "typescript": "catalog:"
   },
   "peerDependencies": {
     "@astrojs/markdown-satteri": "^0.3.7 || ^0.4.0 || ^0.5.0",
