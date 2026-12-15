@@ -1,0 +1,72 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { toHtml } from "hast-util-to-html";
+import copyUrl from "@aaron212/astro-highlights/copy?url&no-inline";
+import { highlightToHast, type HighlightsOptions } from "../core.js";
+import { element, htmlProperties } from "../hast.js";
+import { integrationConfig } from "./integration-config.js";
+import "../styles.css";
+
+export interface Props extends Omit<HTMLAttributes<"pre">, "lang"> {
+  /** Source code. Takes precedence over the default slot, including when empty. */
+  code?: string;
+  /** A Highlights language or alias. Unknown languages render as plain text. */
+  lang?: string;
+  /** Filename to display above the code in a frame. */
+  title?: string;
+  lineNumbers?: boolean;
+  copyButton?: boolean;
+  themes?: HighlightsOptions["themes"];
+  tokenizeMaxLineLength?: number;
+}
+
+const {
+  code: sourceProp,
+  lang = "plaintext",
+  title,
+  lineNumbers = integrationConfig?.lineNumbers,
+  copyButton = integrationConfig?.copyButton,
+  themes = integrationConfig?.themes,
+  tokenizeMaxLineLength = integrationConfig?.tokenizeMaxLineLength,
+  "class:list": classList,
+  class: className,
+  style,
+  children: _children,
+  ...attributes
+} = Astro.props;
+const source = sourceProp ?? (await Astro.slots.render("default")) ?? "";
+const preStyle =
+  style && typeof style === "object"
+    ? Object.entries(style)
+        .filter(([, value]) => value != null)
+        .map(([name, value]) => {
+          const property = name.startsWith("--")
+            ? name
+            : name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+          return `${property}:${value}`;
+        })
+        .join(";")
+    : style;
+function classes(value: unknown): string[] {
+  if (!value) return [];
+  if (typeof value !== "object") return [String(value)];
+  if (Symbol.iterator in value && typeof value[Symbol.iterator] === "function") {
+    return Array.from(value as Iterable<unknown>).flatMap(classes);
+  }
+  return Object.entries(value)
+    .filter(([, enabled]) => enabled)
+    .map(([name]) => name);
+}
+const classNames = classes([className, classList]);
+const code = element("code", { className: [`language-${lang}`] });
+const pre = element("pre", { ...htmlProperties(attributes), className: classNames, style: preStyle ?? undefined }, [
+  code,
+]);
+const root = highlightToHast(
+  { source, language: lang, title, pre, code },
+  { ...integrationConfig, lineNumbers, copyButton, themes, tokenizeMaxLineLength },
+);
+---
+
+<Fragment set:html={toHtml(root)} />
+{!integrationConfig && (copyButton ?? true) && <script is:inline type="module" src={copyUrl}></script>}
