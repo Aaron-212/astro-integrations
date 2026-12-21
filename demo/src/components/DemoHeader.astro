@@ -1,0 +1,16 @@
+---
+import { demos } from "@/demos";
+interface Props {
+  name: keyof typeof demos;
+}
+const { name } = Astro.props;
+---
+
+<header class="max-w-3xl space-y-4">
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Astro {demos[name]}</h1>
+  <slot />
+  <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Project links">
+    <a href={`https://www.npmjs.com/package/@aaron212/astro-${name}`}>npm</a>
+    <a href={`https://github.com/Aaron-212/astro-integrations/tree/main/packages/astro-${name}`}>GitHub</a>
+  </nav>
+</header>

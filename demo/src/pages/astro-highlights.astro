@@ -1,9 +1,10 @@
 ---
 import Highlights from "@aaron212/astro-highlights/components/Highlights.astro";
 import { githubDark, githubLight } from "@aaron212/astro-highlights/themes";
-import { Content as LineNumbers } from "@/examples/line-numbers.md";
-import { Content as TypeScript } from "@/examples/typescript.md";
-import { Content as LongCodes } from "@/examples/long-codes.md";
+import { Content as LineNumbers } from "@/examples/highlights/line-numbers.md";
+import { Content as TypeScript } from "@/examples/highlights/typescript.md";
+import { Content as LongCodes } from "@/examples/highlights/long-codes.md";
+import DemoHeader from "@/components/DemoHeader.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const html = `<article class="post">
@@ -20,18 +21,16 @@ export default defineConfig({
 });`;
 ---
 
-<Layout title="Astro Highlights demo">
-  <header class="space-y-4">
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Astro Highlights</h1>
+<Layout
+  title="Astro Highlights demo"
+  description="Server-side syntax highlighting for Markdown and Astro with Pierre Highlights."
+>
+  <DemoHeader name="highlights">
     <p class="text-lg">
       Server-side syntax highlighting for Astro 7 and Sätteri. Code blocks render with&#32;
       <a href="https://diffs.com/highlights">Pierre Highlights</a> and follow your device's color scheme.
     </p>
-    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Project links">
-      <a href="https://www.npmjs.com/package/@aaron212/astro-highlights">npm</a>
-      <a href="https://github.com/Aaron-212/astro-integrations/tree/main/packages/astro-highlights">GitHub</a>
-    </nav>
-  </header>
+  </DemoHeader>
 
   <div class="mt-10 space-y-10">
     <section class="space-y-3" aria-labelledby="markdown">

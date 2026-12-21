@@ -20,13 +20,17 @@ mise exec -- pnpm lint
 mise exec -- pnpm run format --check
 ```
 
-Run an individual demo site:
+Run the shared demo site:
 
 ```sh
-mise exec -- pnpm --filter astro-typlet-demo dev
-mise exec -- pnpm --filter astro-pele-demo dev
-mise exec -- pnpm --filter astro-highlights-demo dev
+mise exec -- pnpm dev
 ```
+
+The demo builds all three workspace packages before starting Astro. Use `pnpm build:demos` for a static build,
+`pnpm run preview` for a Cloudflare preview deployment and `pnpm run deploy` for production.
+
+The shared Worker serves the homepage, the three demo paths and `/_astro-integrations/*`. Before the first production
+deployment, check ownership of the homepage and transfer the existing demo routes from the individual Workers.
 
 ## Releases
 

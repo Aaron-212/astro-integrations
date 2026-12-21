@@ -11,24 +11,8 @@
   }
 }
 
-pre.astro-code {
-  @apply overflow-x-auto rounded-lg border border-zinc-200 p-4 text-sm leading-6 dark:border-zinc-800;
-}
-
-.astro-code,
-.astro-code span {
-  background-color: var(--color-zinc-100) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--color-zinc-900) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
-  }
+pre.astro-highlights {
+  @apply rounded-lg border border-zinc-200 p-4 text-sm leading-6 dark:border-zinc-800;
 }
 
 @theme {
@@ -102,4 +86,12 @@ pre.astro-code {
 
 .astro-pele svg.pele {
   @apply mx-auto;
+}
+
+.math-preview {
+  @apply overflow-x-auto leading-loose;
+}
+
+.math-preview .typlet-display {
+  @apply my-4;
 }

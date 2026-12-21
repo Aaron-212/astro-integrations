@@ -1,13 +1,15 @@
 ---
-import CodeBlock from "@/components/CodeBlock.astro";
-import ComponentExample from "@/examples/Component.astro";
-import componentSource from "@/examples/Component.astro?raw";
-import { Content as Display } from "@/examples/display.md";
-import displaySource from "@/examples/display.md?raw";
-import { Content as Fenced } from "@/examples/fenced.md";
-import fencedSource from "@/examples/fenced.md?raw";
-import { Content as Inline } from "@/examples/inline.md";
-import inlineSource from "@/examples/inline.md?raw";
+import Highlights from "@aaron212/astro-highlights/components/Highlights.astro";
+import Example from "@/components/Example.astro";
+import ComponentExample from "@/examples/typlet/Component.astro";
+import componentSource from "@/examples/typlet/Component.astro?raw";
+import { Content as Display } from "@/examples/typlet/display.md";
+import displaySource from "@/examples/typlet/display.md?raw";
+import { Content as Fenced } from "@/examples/typlet/fenced.md";
+import fencedSource from "@/examples/typlet/fenced.md?raw";
+import { Content as Inline } from "@/examples/typlet/inline.md";
+import inlineSource from "@/examples/typlet/inline.md?raw";
+import DemoHeader from "@/components/DemoHeader.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const examples = [
@@ -24,9 +26,8 @@ export default defineConfig({
 });`;
 ---
 
-<Layout title="Astro Typlet demo">
-  <header class="max-w-3xl space-y-4">
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Astro Typlet</h1>
+<Layout title="Astro Typlet demo" description="Render Typst math in Astro with Typlet." wide>
+  <DemoHeader name="typlet">
     <p class="text-lg">
       Render <a href="https://typst.app/">Typst</a> math in <a href="https://astro.build">Astro</a> with
       <a href="https://github.com/dbccccccc/Typlet">Typlet</a>. Formulas render on the server with HTML and accessible
@@ -35,11 +36,7 @@ export default defineConfig({
     <p>
       Select and copy a formula to get its Typst source. This demo enables <code>copyTypst</code>.
     </p>
-    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Project links">
-      <a href="https://www.npmjs.com/package/@aaron212/astro-typlet">npm</a>
-      <a href="https://github.com/Aaron-212/astro-integrations/tree/main/packages/astro-typlet">GitHub</a>
-    </nav>
-  </header>
+  </DemoHeader>
 
   <div class="mt-10 space-y-10">
     {examples.map(({ id, title, source, Content }) => (
@@ -47,12 +44,9 @@ export default defineConfig({
         <h2 id={id} class="text-xl font-semibold">
           {title}
         </h2>
-        <div class="grid gap-3 xl:grid-cols-2">
-          <CodeBlock code={source.trim()} lang="md" />
-          <div class="math-preview rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <Content />
-          </div>
-        </div>
+        <Example code={source.trim()} lang="md" math>
+          <Content />
+        </Example>
       </section>
     ))}
 
@@ -64,12 +58,9 @@ export default defineConfig({
         In <code>.astro</code> files, use <code>is:raw</code> on <code>Typst</code> to write formulas as literal text.
         Use <code>display="block"</code> for block equations and the <code>formula</code> prop for dynamic formulas.
       </p>
-      <div class="grid gap-3 xl:grid-cols-2">
-        <CodeBlock code={componentSource} lang="astro" />
-        <div class="math-preview rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          <ComponentExample />
-        </div>
-      </div>
+      <Example code={componentSource} lang="astro" math>
+        <ComponentExample />
+      </Example>
     </section>
 
     <section class="space-y-3 border-t border-zinc-200 pt-8 dark:border-zinc-800" aria-labelledby="usage">
@@ -77,12 +68,19 @@ export default defineConfig({
         Use in Astro
       </h2>
       <p>Install the package in your Astro project.</p>
-      <CodeBlock code="pnpm add @aaron212/astro-typlet" lang="sh" />
+      <Highlights
+        code="pnpm add @aaron212/astro-typlet"
+        lang="sh"
+        lineNumbers={false}
+        copyButton={true}
+        role="region"
+        aria-label="Install command"
+      />
       <p>
         Add the integration to <code>astro.config.ts</code> to render inline math, display math, and fenced
         <code>typlet</code> blocks in Markdown. Astro 7 uses Sätteri by default.
       </p>
-      <CodeBlock code={config} lang="ts" />
+      <Highlights code={config} lang="ts" title="astro.config.ts" />
     </section>
   </div>
 </Layout>

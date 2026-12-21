@@ -1,0 +1,50 @@
+---
+import Highlights from "@aaron212/astro-highlights/components/Highlights.astro";
+import Mermaid from "@aaron212/astro-pele/components/Mermaid.astro";
+import Typst from "@aaron212/astro-typlet/components/Typst.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const description = "Syntax highlighting, Mermaid diagrams and Typst math for Astro and Sätteri.";
+---
+
+<Layout title="Astro Integrations" description={description}>
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Astro Integrations</h1>
+  <p class="mt-4 text-lg">{description}</p>
+  <div class="mt-12 space-y-12">
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">
+        <a href="/astro-highlights/">
+          Astro Highlights <span aria-hidden="true">→</span>
+        </a>
+      </h2>
+      <p>Highlight code on the server with Pierre Highlights.</p>
+      <Highlights lang="ts" code={'const greeting = "Hello, world!";\nconsole.log(greeting);'} />
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">
+        <a href="/astro-pele/">
+          Astro Pele <span aria-hidden="true">→</span>
+        </a>
+      </h2>
+      <p>Render Mermaid diagrams in the browser with Pele.</p>
+      <div class="overflow-x-auto rounded-lg bg-zinc-100 p-4 dark:bg-zinc-900">
+        <Mermaid
+          code="flowchart LR
+          A[Write] --> B[Preview] --> C[Publish]"
+        />
+        <noscript>Enable JavaScript to render this diagram.</noscript>
+      </div>
+    </section>
+    <section class="space-y-3">
+      <h2 class="text-xl font-semibold">
+        <a href="/astro-typlet/">
+          Astro Typlet <span aria-hidden="true">→</span>
+        </a>
+      </h2>
+      <p>Typeset equations on the server with Typlet and accessible MathML.</p>
+      <div class="math-preview">
+        <Typst display="block" formula="sum_(i=1)^n i = (n(n+1))/2" />
+      </div>
+    </section>
+  </div>
+</Layout>

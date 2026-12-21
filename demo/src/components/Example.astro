@@ -1,0 +1,22 @@
+---
+import Highlights from "@aaron212/astro-highlights/components/Highlights.astro";
+
+interface Props {
+  code: string;
+  lang: string;
+  math?: boolean;
+}
+const { code, lang, math } = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
+  <Highlights code={code} lang={lang} lineNumbers={false} />
+  <div
+    class:list={[
+      "overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900",
+      { "math-preview": math },
+    ]}
+  >
+    <slot />
+  </div>
+</div>

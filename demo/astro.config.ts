@@ -1,6 +1,8 @@
 import { createRequire } from "node:module";
 import { dirname } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
+import highlights from "@aaron212/astro-highlights";
+import pele from "@aaron212/astro-pele";
 import typlet from "@aaron212/astro-typlet";
 import { defineConfig } from "astro/config";
 
@@ -9,13 +11,13 @@ const typletFontsDir = dirname(requireFromTyplet.resolve("typlet/fonts/typlet.cs
 
 export default defineConfig({
   site: "https://demos.aaron212.com",
-  base: "/astro-typlet",
-  outDir: "./build/astro-typlet",
+  build: { assets: "_astro-integrations" },
+  outDir: "./build",
   output: "static",
   vite: {
     plugins: [tailwindcss()],
     // The linked integration's fonts resolve outside the demo workspace.
     server: { fs: { allow: [".", typletFontsDir] } },
   },
-  integrations: [typlet({ copyTypst: true })],
+  integrations: [highlights({ lineNumbers: true, copyButton: false }), pele(), typlet({ copyTypst: true })],
 });

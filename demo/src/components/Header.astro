@@ -1,0 +1,21 @@
+---
+import { demos } from "@/demos";
+const current = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<header class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 border-b border-zinc-200 py-5 dark:border-zinc-800">
+  <a class="font-semibold tracking-tight no-underline" href="/">
+    Astro Integrations
+  </a>
+  <nav aria-label="Primary" class="flex flex-wrap gap-x-5 text-sm">
+    {Object.entries(demos).map(([name, label]) => (
+      <a
+        href={`/astro-${name}/`}
+        aria-current={current === `/astro-${name}` ? "page" : undefined}
+        class="py-2 no-underline hover:underline aria-[current=page]:underline"
+      >
+        {label}
+      </a>
+    ))}
+  </nav>
+</header>

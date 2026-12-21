@@ -1,11 +1,13 @@
 ---
 import Mermaid from "@aaron212/astro-pele/components/Mermaid.astro";
-import CodeBlock from "@/components/CodeBlock.astro";
-import ComponentExample from "@/examples/Component.astro";
-import componentSource from "@/examples/Component.astro?raw";
-import Flow from "@/examples/flow.mmd?raw";
-import Sequence from "@/examples/sequence.mmd?raw";
-import State from "@/examples/state.mmd?raw";
+import Highlights from "@aaron212/astro-highlights/components/Highlights.astro";
+import Example from "@/components/Example.astro";
+import ComponentExample from "@/examples/pele/Component.astro";
+import componentSource from "@/examples/pele/Component.astro?raw";
+import Flow from "@/examples/pele/flow.mmd?raw";
+import Sequence from "@/examples/pele/sequence.mmd?raw";
+import State from "@/examples/pele/state.mmd?raw";
+import DemoHeader from "@/components/DemoHeader.astro";
 import Layout from "@/layouts/Layout.astro";
 
 const examples = [
@@ -22,18 +24,13 @@ export default defineConfig({
 });`;
 ---
 
-<Layout title="Astro Pele demo">
-  <header class="max-w-3xl space-y-4">
-    <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Astro Pele</h1>
+<Layout title="Astro Pele demo" description="Render Mermaid diagrams in Astro with Pele." wide>
+  <DemoHeader name="pele">
     <p class="text-lg">
       Render Mermaid diagrams in <a href="https://astro.build">Astro</a> with <a href="https://pele.run">Pele</a>, a
       smaller and faster alternative to the <a href="https://github.com/mermaid-js/mermaid">Mermaid.js</a> renderer.
     </p>
-    <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Project links">
-      <a href="https://www.npmjs.com/package/@aaron212/astro-pele">npm</a>
-      <a href="https://github.com/Aaron-212/astro-integrations/tree/main/packages/astro-pele">GitHub</a>
-    </nav>
-  </header>
+  </DemoHeader>
 
   <div class="mt-10 space-y-10">
     {examples.map(({ id, title, source }) => (
@@ -41,15 +38,12 @@ export default defineConfig({
         <h2 id={id} class="text-xl font-semibold">
           {title}
         </h2>
-        <div class="grid gap-3 xl:grid-cols-2">
-          <CodeBlock code={source.trim()} lang="mermaid" />
-          <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <Mermaid code={source} />
-            <noscript>
-              <p>Enable JavaScript to render this diagram.</p>
-            </noscript>
-          </div>
-        </div>
+        <Example code={source.trim()} lang="mermaid">
+          <Mermaid code={source} />
+          <noscript>
+            <p>Enable JavaScript to render this diagram.</p>
+          </noscript>
+        </Example>
       </section>
     ))}
 
@@ -60,15 +54,12 @@ export default defineConfig({
       <p>
         In <code>.astro</code> files, use <code>is:raw</code> on <code>Mermaid</code> to write literal diagrams.
       </p>
-      <div class="grid gap-3 xl:grid-cols-2">
-        <CodeBlock code={componentSource} lang="astro" />
-        <div class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-100 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          <ComponentExample />
-          <noscript>
-            <p>Enable JavaScript to render this diagram.</p>
-          </noscript>
-        </div>
-      </div>
+      <Example code={componentSource} lang="astro">
+        <ComponentExample />
+        <noscript>
+          <p>Enable JavaScript to render this diagram.</p>
+        </noscript>
+      </Example>
     </section>
 
     <section class="space-y-3 border-t border-zinc-200 pt-8 dark:border-zinc-800" aria-labelledby="usage">
@@ -76,11 +67,18 @@ export default defineConfig({
         Use in Astro
       </h2>
       <p>Install the package in your Astro project.</p>
-      <CodeBlock code="pnpm add @aaron212/astro-pele" lang="sh" />
+      <Highlights
+        code="pnpm add @aaron212/astro-pele"
+        lang="sh"
+        lineNumbers={false}
+        copyButton={true}
+        role="region"
+        aria-label="Install command"
+      />
       <p>
         Add the integration to <code>astro.config.ts</code> to render Mermaid code blocks in Markdown.
       </p>
-      <CodeBlock code={config} lang="ts" />
+      <Highlights code={config} lang="ts" title="astro.config.ts" />
     </section>
   </div>
 </Layout>

@@ -4,10 +4,13 @@
   "type": "module",
   "scripts": {
     "build": "pnpm --filter './packages/*' build",
-    "build:demos": "pnpm --filter './demos/*' build",
-    "check": "pnpm --filter './packages/*' check && pnpm --filter './packages/*' build && pnpm --filter './demos/*' exec astro check",
+    "build:demos": "pnpm --filter astro-integrations-demo build",
+    "check": "pnpm --filter './packages/*' check && pnpm --filter './packages/*' build && pnpm --filter astro-integrations-demo exec astro check",
     "format": "oxfmt",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "dev": "pnpm --filter astro-integrations-demo run dev",
+    "preview": "pnpm --filter astro-integrations-demo run preview",
+    "deploy": "pnpm --filter astro-integrations-demo run deploy"
   },
   "devDependencies": {
     "oxfmt": "catalog:",

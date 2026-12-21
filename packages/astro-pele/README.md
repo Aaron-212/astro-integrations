@@ -158,13 +158,13 @@ mise exec -- pnpm build
 To run the demo from the monorepo root:
 
 ```sh
-mise exec -- pnpm --filter astro-pele-demo dev
+mise exec -- pnpm dev
 ```
 
 To build the demo:
 
 ```sh
-mise exec -- pnpm --filter astro-pele-demo build
+mise exec -- pnpm build:demos
 ```
 
-Both scripts compile `@aaron212/astro-pele` before starting or building Astro.
+Open `/astro-pele/` for the Pele examples. Both scripts compile all three integrations before starting or building Astro.
