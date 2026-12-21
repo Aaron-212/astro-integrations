@@ -10,8 +10,7 @@ const requireFromTyplet = createRequire(import.meta.resolve("@aaron212/astro-typ
 const typletFontsDir = dirname(requireFromTyplet.resolve("typlet/fonts/typlet.css"));
 
 export default defineConfig({
-  site: "https://demos.aaron212.com",
-  build: { assets: "_astro-integrations" },
+  site: "https://astro-integrations-demo.aaron212.com",
   outDir: "./build",
   output: "static",
   vite: {

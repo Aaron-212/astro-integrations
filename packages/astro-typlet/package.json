@@ -12,7 +12,7 @@
     "typlet",
     "typst"
   ],
-  "homepage": "https://demos.aaron212.com/astro-typlet/",
+  "homepage": "https://astro-integrations-demo.aaron212.com/astro-typlet/",
   "license": "MIT",
   "repository": {
     "type": "git",

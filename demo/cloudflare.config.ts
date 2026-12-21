@@ -1,21 +1,12 @@
-import { defineConfig, triggers } from "cf/config";
-import { demos } from "./src/demos.ts";
+import { defineConfig } from "cf/config";
 
-const paths = [
-  "/",
-  "/_astro-integrations/*",
-  ...Object.keys(demos).flatMap((name) => [`/astro-${name}`, `/astro-${name}/*`]),
-];
-
-export default defineConfig(({ isPreview }) => ({
+export default defineConfig({
   worker: {
     name: "astro-integrations-demo",
     compatibilityDate: "2026-11-23",
     workersDev: false,
     previewUrls: false,
     assets: { notFoundHandling: "404-page" },
-    triggers: isPreview
-      ? []
-      : paths.map((path) => triggers.fetch({ pattern: `demos.aaron212.com${path}`, zone: "aaron212.com" })),
+    domains: ["astro-integrations-demo.aaron212.com"],
   },
-}));
+});

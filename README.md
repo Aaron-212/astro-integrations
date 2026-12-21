@@ -4,11 +4,11 @@ A monorepo of Astro integrations and Sätteri Markdown plugins.
 
 ## Packages
 
-| Package                                                     | Description                                            | Demo                                                 |
-| ----------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------- |
-| [`@aaron212/astro-highlights`](./packages/astro-highlights) | Server-side syntax highlighting with Pierre Highlights | [Demo](https://demos.aaron212.com/astro-highlights/) |
-| [`@aaron212/astro-pele`](./packages/astro-pele)             | Client-side Mermaid diagrams with Pele                 | [Demo](https://demos.aaron212.com/astro-pele/)       |
-| [`@aaron212/astro-typlet`](./packages/astro-typlet)         | Server-side Typst math rendering with Typlet           | [Demo](https://demos.aaron212.com/astro-typlet/)     |
+| Package                                                     | Description                                            | Demo                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
+| [`@aaron212/astro-highlights`](./packages/astro-highlights) | Server-side syntax highlighting with Pierre Highlights | [Demo](https://astro-integrations-demo.aaron212.com/astro-highlights/) |
+| [`@aaron212/astro-pele`](./packages/astro-pele)             | Client-side Mermaid diagrams with Pele                 | [Demo](https://astro-integrations-demo.aaron212.com/astro-pele/)       |
+| [`@aaron212/astro-typlet`](./packages/astro-typlet)         | Server-side Typst math rendering with Typlet           | [Demo](https://astro-integrations-demo.aaron212.com/astro-typlet/)     |
 
 ## Development
 
@@ -29,8 +29,7 @@ mise exec -- pnpm dev
 The demo builds all three workspace packages before starting Astro. Use `pnpm build:demos` for a static build,
 `pnpm run preview` for a Cloudflare preview deployment and `pnpm run deploy` for production.
 
-The shared Worker serves the homepage, the three demo paths and `/_astro-integrations/*`. Before the first production
-deployment, check ownership of the homepage and transfer the existing demo routes from the individual Workers.
+The shared Worker serves [Astro Integrations](https://astro-integrations-demo.aaron212.com/) and all three demos.
 
 ## Releases
 

@@ -3,7 +3,7 @@
 Render Mermaid diagrams with [Pele](https://pele.run/), Obsidian's Mermaid renderer, in Astro and Sätteri.
 Diagrams render in the browser, with diagram types loaded on demand. Browser JavaScript is required.
 
-See the [demo site](https://demos.aaron212.com/astro-pele/).
+See the [demo site](https://astro-integrations-demo.aaron212.com/astro-pele/).
 
 ## Astro component
 

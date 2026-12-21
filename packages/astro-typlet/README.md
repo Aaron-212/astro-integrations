@@ -4,7 +4,7 @@ Render [Typst math](https://github.com/dbccccccc/Typlet) in Astro and [Sätteri]
 Supports Astro components, inline math, display math, and fenced `typlet` code blocks. Formulas use Typst syntax.
 Rendering runs on the server and does not require browser JavaScript.
 
-See the [demo site](https://demos.aaron212.com/astro-typlet/).
+See the [demo site](https://astro-integrations-demo.aaron212.com/astro-typlet/).
 
 ## Astro component
 
