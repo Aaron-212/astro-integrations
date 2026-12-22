@@ -3,6 +3,8 @@
 Highlight Markdown and Sätteri-backed MDX code blocks in Astro 7 with `@pierre/highlights`. Highlighting runs on the server;
 light and dark colors follow your device preferences.
 
+See the [demo site](https://astro-integrations-demo.aaron212.com/astro-highlights/).
+
 ## Use in Astro
 
 Install the integration:
