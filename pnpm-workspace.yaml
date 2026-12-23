@@ -15,8 +15,8 @@ catalog:
   astro: "^7.5.2"
   cf: "1.1.0"
   entities: "^9.0.0"
-  oxfmt: "^0.83.0"
-  oxlint: "^1.98.0"
+  oxfmt: ^0.84.0
+  oxlint: ^1.99.0
   satteri: "^0.10.5 || ^0.11.6"
   tailwindcss: "^4.3.5"
   typescript: "^6.0.3"
