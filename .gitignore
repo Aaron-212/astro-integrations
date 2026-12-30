@@ -3,6 +3,5 @@ dist/
 build/
 .astro/
 .cloudflare/
-.wrangler/
 .dev.vars*
 .env*
